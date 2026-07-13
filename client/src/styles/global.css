@@ -1,0 +1,320 @@
+:root {
+  --bg: #0f172a;
+  --surface: rgba(15, 23, 42, 0.82);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #8b5cf6;
+  --accent-2: #06b6d4;
+  --card: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+.theme-light {
+  --bg: #f8fafc;
+  --surface: rgba(255, 255, 255, 0.92);
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #6366f1;
+  --accent-2: #0891b2;
+  --card: rgba(15, 23, 42, 0.05);
+  --border: rgba(15, 23, 42, 0.12);
+  --input-bg: rgba(15, 23, 42, 0.06);
+  --shadow: rgba(15, 23, 42, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Container */
+
+.container {
+  width: 100%;
+
+  max-width: 1400px;
+
+  margin: auto;
+
+  padding: 0 8%;
+}
+
+/* Gradient Text */
+
+.gradient-text {
+  background: linear-gradient(to right, var(--accent), var(--accent-2));
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/* Primary Button */
+
+.primary-btn {
+  display: inline-block;
+
+  padding: 14px 30px;
+
+  border: none;
+
+  border-radius: 50px;
+
+  background: linear-gradient(to right, #8b5cf6, #06b6d4);
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 15px 30px rgba(139, 92, 246, 0.4);
+}
+
+/* Secondary Button */
+
+.secondary-btn {
+  display: inline-block;
+
+  padding: 13px 28px;
+
+  border-radius: 50px;
+
+  border: 1px solid var(--border);
+
+  background: var(--card);
+
+  color: var(--text);
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.secondary-btn:hover {
+  transform: translateY(-2px);
+
+  border-color: var(--accent);
+
+  color: var(--accent);
+}
+
+/* Danger Button */
+
+.danger-btn {
+  display: inline-block;
+
+  padding: 13px 28px;
+
+  border-radius: 50px;
+
+  border: 1px solid var(--border);
+
+  background: var(--card);
+
+  color: var(--text);
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.danger-btn:hover {
+  background: #ef4444;
+
+  border-color: #ef4444;
+
+  color: white;
+}
+
+/* Glass Effect */
+
+.glass-card {
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  backdrop-filter: blur(10px);
+
+  border-radius: 20px;
+}
+
+/* SECTION ANIMATION */
+
+.fade-up {
+  animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* TOAST */
+
+.toast {
+  position: fixed;
+
+  top: 90px;
+
+  right: 20px;
+
+  max-width: min(360px, calc(100vw - 40px));
+
+  padding: 16px 22px;
+
+  border-radius: 16px;
+
+  color: white;
+
+  font-weight: 500;
+
+  z-index: 99999;
+
+  animation: slideIn 0.4s ease;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* SUCCESS */
+
+.toast.success {
+  background: linear-gradient(to right, #10b981, #059669);
+}
+
+/* ERROR */
+
+.toast.error {
+  background: linear-gradient(to right, #ef4444, #dc2626);
+}
+
+/* ANIMATION */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+
+    transform: translateX(100px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateX(0);
+  }
+}
+
+/* LOADER OVERLAY */
+
+.loader-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(15, 23, 42, 0.55);
+
+  backdrop-filter: blur(5px);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 99998;
+}
+
+/* SPINNER */
+
+.spinner {
+  width: 70px;
+
+  height: 70px;
+
+  border-radius: 50%;
+
+  border: 6px solid rgba(255, 255, 255, 0.15);
+
+  border-top: 6px solid #8b5cf6;
+
+  animation: spin 1s linear infinite;
+}
+
+/* ANIMATION */
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* FOOTER */
+
+.footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 34px 24px;
+  margin-top: 60px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--card);
+  text-align: center;
+}
+
+.footer h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+.footer p,
+.footer span {
+  margin: 0;
+  font-size: 0.95rem;
+}
